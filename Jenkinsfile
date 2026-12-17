@@ -1,21 +1,9 @@
 pipeline {
     agent any
 
-    stages {
-        stage('Build & Test') {
-            steps {
-                bat 'mvn clean package'
-            }
-        }
-        stage('Docker Build') {
-            steps {
-                bat 'docker build -t area-calculator .'
-            }
-        }
-        stage('Docker Run') {
-            steps {
-                bat 'docker run --rm area-calculator'
-            }
-        }
+    tools {
+        maven 'Maven3'
     }
-}
+
+    stages {
+        // Leave all your existing stages (Build & Test, Docker Build, etc.) below this

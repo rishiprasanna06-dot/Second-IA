@@ -6,4 +6,9 @@ pipeline {
     }
 
     stages {
-        // Leave all your existing stages (Build & Test, Docker Build, etc.) below this
+        stage('Build & Test') {
+            steps {
+                bat 'mvn clean package'
+            }
+        }
+        // Keep your remaining stages (Docker Build, Docker Run, SonarQube Analysis, etc.) below here
